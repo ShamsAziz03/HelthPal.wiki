@@ -172,4 +172,4 @@ The API is fully tested using Postman. You can explore the complete API through 
 
 
 # UML Diagram 
-<img width="500" height="500" alt="0F999926-82F7-4A97-A711-A16AD0659DCC" src="https://github.com/user-attachments/assets/9cabfbd1-75ec-45b9-8fda-7a16fa5d3613" />
+<img width="900" height="600" alt="0F999926-82F7-4A97-A711-A16AD0659DCC" src="https://github.com/user-attachments/assets/9cabfbd1-75ec-45b9-8fda-7a16fa5d3613" />
