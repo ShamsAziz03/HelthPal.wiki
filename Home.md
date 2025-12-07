@@ -1,16 +1,16 @@
 # HealthPal
 # Welcome to the HealthPal wiki!
 ---
-#Overview
+# Overview
 A comprehensive digital healthcare platform providing Palestinians with access to medical support, remote consultations, medicine coordination, and donation-driven treatment sponsorships.
-#Key Objectives:
+# Key Objectives:
 1. Expand access to healthcare through remote consultations and verified medical support.
 2.Enable transparent medical sponsorships with real-time updates for donors.
 Coordinate medications and equipment between patients, NGOs, and volunteers efficiently.
 3.Provide mental health support through therapy sessions and trauma-focused services.
 4.Strengthen collaboration between doctors, donors, NGOs, and patients on one secure platform.
 ---
-#Technology Stack
+# Technology Stack
 ## Backend Technologies
 * Node.js - JavaScript runtime for server-side development
 * MySQL 3.15.3 - MySQL client for Node.js with promise support
@@ -23,7 +23,7 @@ Coordinate medications and equipment between patients, NGOs, and volunteers effi
 ## Database
 * MySQL - Relational database management system for data persistence
 ---
-#Key Features
+# Key Features
 ### For Patients
 - **Remote Medical Consultations**: Book virtual appointments with qualified doctors across multiple specialties
 - **Low-Bandwidth Support**: Audio-only calls and asynchronous messaging for areas with limited connectivity
@@ -59,7 +59,7 @@ Coordinate medications and equipment between patients, NGOs, and volunteers effi
 - **Content Management**: Manage health education resources, guidelines, and public health alerts
 
 ---
-#System Architecture
+# System Architecture
 
 HealthPal follows a **RESTful API Architecture** with a layered design pattern for optimal separation of concerns and scalable communication:
 
