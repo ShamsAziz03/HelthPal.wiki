@@ -159,18 +159,17 @@ Services help keep the code modular and prevent routes from becoming too large o
 
 * package.json: Dependency definitions and project scripts.
 ---
-#List of APIs 
+# List of APIs
 The API is fully tested using Postman. You can explore the complete API through the following Postman collections once the backend is running:
 
 ## Community & Mental Health API Collection
-(Partnerships, NGO missions, doctor availability, collaborations, bookings, mental health, therapy sessions, support groups, and more)
-Access here:
-https://www.postman.com/aya888/team-workspace/collection/43107483-4ec6fb86-2a8a-4b51-93bb-a0fd90689264?action=share&creator=43107483
+(Partnerships, NGO missions, doctor availability, collaborations, bookings, mental health, therapy sessions, support groups, and more)  
+[Access the Community & Mental Health API Collection](https://www.postman.com/aya888/team-workspace/collection/43107483-4ec6fb86-2a8a-4b51-93bb-a0fd90689264?action=share&creator=43107483)
 
-##Medical & User Management API Collection
-(Medication requests, equipment, health alerts, health education, remote consultations, medical sponsorship system, users, and more)
-Access here:
-https://eng-yara-s-team.postman.co/workspace/Team-Workspace~a2164a9f-dfd3-41f4-8542-1584c188a27d/collection/47929313-6e956a00-b59e-4b8e-8b19-d947aeb05326?action=share&creator=47929313
+## Medical & User Management API Collection
+(Medication requests, equipment, health alerts, health education, remote consultations, medical sponsorship system, users, and more)  
+[Access the Medical & User Management API Collection](https://eng-yara-s-team.postman.co/workspace/Team-Workspace~a2164a9f-dfd3-41f4-8542-1584c)
+
 
 # UML Diagram 
 <img width="9964" height="5334" alt="0F999926-82F7-4A97-A711-A16AD0659DCC" src="https://github.com/user-attachments/assets/9cabfbd1-75ec-45b9-8fda-7a16fa5d3613" />
