@@ -42,23 +42,16 @@ Transparency is a cornerstone of the Medical Sponsorship System, building trust 
 ## API Endpoints
 ### 1. Sponsorship API
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Endpoint | Method | Roles | Description
--- | -- | -- | --
-/api/sponsorships/ | GET | Admin | Get all sponsorships
-/api/sponsorships/:sponsorshipId | GET | Admin, Donor, Doctor | Get a sponsorship by ID
-/api/sponsorships/patient/:patientId | GET | Admin, Patient, Doctor | Get sponsorships linked to a patient
-/api/sponsorships/ | POST | Admin | Create a new sponsorship
-/api/sponsorships/:sponsorshipId | PUT | Admin | Update a sponsorship
-/api/sponsorships/:sponsorshipId/progress | PUT | Admin | Update sponsorship progress
-/api/sponsorships/:sponsorshipId/goal | GET | Admin, Donor | Check if sponsorship goal is reached
-/api/sponsorships/:sponsorshipId | DELETE | Admin | Delete a sponsorship
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+|Endpoint | Method | Roles | Description|
+|-- | -- | -- | --|
+|/api/sponsorships/ | GET | Admin | Get all sponsorships|
+|/api/sponsorships/:sponsorshipId | GET | Admin, Donor, Doctor | Get a sponsorship by ID|
+|/api/sponsorships/patient/:patientId | GET | Admin, Patient, Doctor | Get sponsorships linked to a patient|
+|/api/sponsorships/ | POST | Admin | Create a new sponsorship|
+|/api/sponsorships/:sponsorshipId | PUT | Admin | Update a sponsorship|
+|/api/sponsorships/:sponsorshipId/progress | PUT | Admin | Update sponsorship progress|
+|/api/sponsorships/:sponsorshipId/goal | GET | Admin, Donor | Check if sponsorship goal is reached|
+|/api/sponsorships/:sponsorshipId | DELETE | Admin | Delete a sponsorship|
 
 ***
 ### 2. Transaction API
