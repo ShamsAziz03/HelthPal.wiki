@@ -41,6 +41,7 @@ Transparency is a cornerstone of the Medical Sponsorship System, building trust 
 ***
 ## API Endpoints
 ### 1. Sponsorship API
+
 <html>
 <body>
 <!--StartFragment--><html><head></head><body>
@@ -61,6 +62,7 @@ Endpoint | Method | Roles | Description
 
 ***
 ### 2. Transaction API
+
 <html>
 <body>
 <!--StartFragment--><html><head></head><body>
@@ -80,6 +82,7 @@ Endpoint | Method | Roles | Description
 
 ***
 ### 3. Medical Records API
+
 <html>
 <body>
 <!--StartFragment--><html><head></head><body>
@@ -98,6 +101,7 @@ Endpoint | Method | Roles | Description
 
 ***
 ### 4. Patient Updates API
+
 <html>
 <body>
 <!--StartFragment--><html><head></head><body>
@@ -117,6 +121,7 @@ Endpoint | Method | Roles | Description
 
 ***
 ### 5. Invoice API
+
 <html>
 <body>
 <!--StartFragment--><html><head></head><body>
@@ -133,6 +138,7 @@ Endpoint | Method | Roles | Description
 
 ***
  ### 6. Patient Feedback API
+
 <html>
 <body>
 <!--StartFragment--><html><head></head><body>
