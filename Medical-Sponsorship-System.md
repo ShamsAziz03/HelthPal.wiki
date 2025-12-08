@@ -114,7 +114,28 @@ Transparency is a cornerstone of the Medical Sponsorship System, building trust 
 
 ***
 ## 3. Medical Records
+### Database Table `medicalrecord`.
+|Field | Type | Description|
+|-- | -- | --|
+|recordId | VARCHAR(50) (Primary Key) | Unique identifier for the medical record.|
+|patientId | VARCHAR(50) | The patient associated with this medical record.|
+|doctorId | VARCHAR(50) | The doctor who created or owns the medical record.|
+|diagnosis | TEXT | The doctor’s diagnosis of the patient's condition.|
+|treatment | TEXT | Treatment plan or medication details.|
+|attachments | JSON | Array of files/images/documents attached to the record.|
+|recordDate | DATETIME | Date and time of the record creation.|
 
+### Model Methods
+|Method | Description|
+|-- | --|
+|create(medicalRecordData) | Creates a new medical record with UUID, saves attachments as JSON, and inserts it into the database.|
+|findAll() | Retrieves all medical records from the database.|
+|findByPatientId(patientId) | Fetches all medical records associated with a specific patient.|
+|findById(recordId) | Retrieves detailed info about a medical record, including linked patient and doctor user IDs.|
+|update(recordId, data) | Updates diagnosis, treatment, and attachments for a specific medical record.|
+|delete(recordId) | Deletes a medical record from the database.|
+
+### API Endpoints
 |Endpoint | Method | Roles | Description|
 |-- | -- | -- | --|
 |`/api/medical-records/` | GET | Admin, Doctor | Get all medical records|
@@ -126,7 +147,27 @@ Transparency is a cornerstone of the Medical Sponsorship System, building trust 
 
 ***
 ## 4. Patient Updates
+### Database Table `patient_updates`.
+|Field | Type | Description|
+|-- | -- | --|
+|updateId | VARCHAR(50) (Primary Key) | Unique identifier for the update entry.|
+|sponsorshipId | VARCHAR(50) | The sponsorship this update is related to.|
+|patientId | VARCHAR(50) | The patient who posted or is associated with the update.|
+|updateText | TEXT | Description or progress update from the patient.|
+|updateDate | DATETIME | Timestamp of when the update was created.|
 
+### Model Methods
+|Method | Description|
+|-- | --|
+|create(updateData) | Creates a new patient update. Validates sponsorship existence and ensures the patientId matches the sponsorship’s patient.|
+|findAll() | Retrieves all patient updates from the database.|
+|findById(updateId) | Retrieves a specific patient update by its ID.|
+|getBySponsorship(sponsorshipId) | Gets all updates linked to a specific sponsorship, ordered by newest first.|
+|getByPatient(patientId) | Gets all updates associated with a specific patient, ordered by newest first.|
+|update(updateId, updateData) | Updates the text content of a patient update entry.|
+|delete(updateId) | Deletes a patient update from the database.|
+
+### API Endpoints
 |Endpoint | Method | Roles | Description|
 |-- | -- | -- | --|
 |`/api/patient-updates/` | GET | Admin, Doctor | Get all patient updates|
@@ -139,7 +180,27 @@ Transparency is a cornerstone of the Medical Sponsorship System, building trust 
 
 ***
 ## 5. Invoice
+### Database Table `invoices`.
+|Field | Type | Description|
+|-- | -- | --|
+|invoiceId | VARCHAR(50) (Primary Key) | Unique identifier for the invoice.|
+|sponsorshipId | VARCHAR(50) | The sponsorship associated with the invoice.|
+|patientId | VARCHAR(50) | The patient receiving the treatment or service being billed.|
+|donorId | VARCHAR(50) | The donor who funded the sponsorship related to this invoice.|
+|amount | DECIMAL(10,2) | The amount billed in the invoice. Cannot exceed the donor’s transaction amount.|
+|description | VARCHAR(255) | A short explanation of what the invoice covers.|
+|invoiceFile | VARCHAR(255) | File path or filename of the uploaded invoice document.|
+|issuedAt | DATETIME | Date and time the invoice was issued.|
 
+### Model Methods
+|Method | Description|
+|-- | --|
+|create(invoiceData) | Creates a new invoice. Validates sponsorship existence, donor transaction, patient–sponsorship match, donor–transaction match, and |ensures invoice amount does not exceed the donor’s transaction amount.|
+|findAll() | Retrieves all invoices from the database.|
+|findById(invoiceId) | Retrieves a specific invoice by its ID.|
+|delete(invoiceId) | Deletes an invoice record from the database.|
+
+### API Endpoints
 |Endpoint | Method | Roles | Description|
 |-- | -- | -- | --|
 |`/api/invoices/` | POST | Admin | Create an invoice|
@@ -149,7 +210,26 @@ Transparency is a cornerstone of the Medical Sponsorship System, building trust 
 
 ***
 ## 6. Patient Feedback
+### Database Table `patient_feedback`.
+|Field | Type | Description|
+|-- | -- | --|
+|feedbackId | VARCHAR(50) (Primary Key) | Unique identifier for the feedback entry.|
+|patientId | VARCHAR(50) | The patient who provided the feedback.|
+|sponsorshipId | VARCHAR(50) | The sponsorship this feedback is related to.|
+|rating | INT | Numerical rating given by the patient (e.g., 1–5).|
+|message | TEXT | Optional message describing the patient’s experience.|
+|createdAt | DATETIME | Timestamp of when the feedback was submitted.|
 
+### Model Methods
+|Method | Description|
+|-- | --|
+|create(data) | Creates a new patient feedback entry. Validates sponsorship existence and ensures the patientId matches the sponsorship’s patient.|
+|getFeedbacksBySponsorshipId(sponsorshipId) | Retrieves all feedback entries associated with a specific sponsorship.|
+|getAllFeedbacks() | Retrieves all patient feedback entries from the database.|
+|findById(feedbackId) | Retrieves a specific feedback entry by its ID.|
+|delete(feedbackId) | Deletes a feedback entry from the database.|
+
+### API Endpoints
 |Endpoint | Method | Roles | Description|
 |-- | -- | -- | --|
 |`/api/feedbacks/` | GET | Admin | Get all feedback entries|
