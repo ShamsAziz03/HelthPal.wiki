@@ -22,13 +22,13 @@ This module is responsible for recording and tracking individual therapy and cou
 
 ### Model Methods
 
-`create(sessionData)` : Creates a new therapy session record, assigning a unique UUID.
-`findAll` : Retrieves all therapy session records.
-`findById(sessionId)` : Retrieves a specific session record using its ID.
-`updateNotes(sessionId, notes)` : Updates only the confidential notes for an existing session record.
-`findByTherapistId(therapistId)` : Retrieves all sessions conducted by a specific therapist.
-`findByPatientId(patientId)` : Retrieves all sessions attended by a specific patient.
-`delete(sessionId)` : Deletes a session record using its ID.
+- `create(sessionData)` : Creates a new therapy session record, assigning a unique UUID.
+- `findAll` : Retrieves all therapy session records.
+- `findById(sessionId)` : Retrieves a specific session record using its ID.
+- `updateNotes(sessionId, notes)` : Updates only the confidential notes for an existing session record.
+- `findByTherapistId(therapistId)` : Retrieves all sessions conducted by a specific therapist.
+- `findByPatientId(patientId)` : Retrieves all sessions attended by a specific patient.
+- `delete(sessionId)` : Deletes a session record using its ID.
 
 ### Endpoints
 
