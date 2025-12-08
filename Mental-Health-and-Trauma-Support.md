@@ -58,7 +58,7 @@ This module manages the creation, membership, and interaction within moderated s
 
 ### Table: Group Membership
 
-|**Attribute **| **Description**|
+|**Attribute**| **Description**|
 |-- | -- |
 |memberId | A unique identifier for the membership record.|
 |groupId | The ID of the group the user belongs to. |
