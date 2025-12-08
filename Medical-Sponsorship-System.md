@@ -53,7 +53,7 @@ Endpoint | Method | Roles | Description
 /api/sponsorships/ | POST | Admin | Create a new sponsorship
 /api/sponsorships/:sponsorshipId | PUT | Admin | Update a sponsorship
 /api/sponsorships/:sponsorshipId/progress | PUT | Admin | Update sponsorship progress
-/api/sponsorships/:sponsorshipId/goal | GET | Admin, Donor | Check if the sponsorship goal is reached
+/api/sponsorships/:sponsorshipId/goal | GET | Admin, Donor | Check if sponsorship goal is reached
 /api/sponsorships/:sponsorshipId | DELETE | Admin | Delete a sponsorship
 
 </body></html><!--EndFragment-->
