@@ -86,14 +86,14 @@ Endpoint | Method | Roles | Description
 <html>
 <body>
 <!--StartFragment--><html><head></head><body>
-Endpoint | Method | Roles | Description
--- | -- | -- | --
-/api/medical-records/ | GET | Admin, Doctor | Get all medical records
-/api/medical-records/patient/:patientId | GET | Admin, Doctor, Patient | Get medical records for a patient
-/api/medical-records/:recordId | GET | Admin, Doctor, Patient | Get a medical record by ID
-/api/medical-records/ | POST | Admin, Doctor | Create a new medical record
-/api/medical-records/:recordId | PUT | Admin, Doctor | Update a medical record
-/api/medical-records/:recordId | DELETE | Admin | Delete a medical record
+|Endpoint | Method | Roles | Description|
+|-- | -- | -- | --|
+|/api/medical-records/ | GET | Admin, Doctor | Get all medical records|
+|/api/medical-records/patient/:patientId | GET | Admin, Doctor, Patient | Get medical records for a patient|
+|/api/medical-records/:recordId | GET | Admin, Doctor, Patient | Get a medical record by ID|
+|/api/medical-records/ | POST | Admin, Doctor | Create a new medical record|
+|/api/medical-records/:recordId | PUT | Admin, Doctor | Update a medical record|
+|/api/medical-records/:recordId | DELETE | Admin | Delete a medical record|
 
 </body></html><!--EndFragment-->
 </body>
