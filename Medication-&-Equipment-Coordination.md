@@ -62,66 +62,65 @@ Handles validation, authorization, formatting, and connecting the client to the 
 ## 1. Create Equipment
 **POST** `/api/equipment/create`  
 **Roles:** Admin, NGO  
-### Description: Creates a new equipment record.
+**Description:** Creates a new equipment record.
 
 ## 2. Get All Equipment
 **GET** `/api/equipment/getAll`  
 **Roles:** Admin, Doctor, NGO  
-### Description: ### Description: Creates a new equipment record.
+**Description:** Creates a new equipment record.
 
 
 ## 3. Search Equipment
 **GET** `/api/equipment/search?field=value`  
 **Roles:** Admin, Doctor, NGO  
-### Description: Filtered search by type, status, location, etc.
+**Description:** Filtered search by type, status, location, etc.
 
 
 ## 4. Get Equipment by ID
 **GET** `/api/equipment/getEquipment/:equipmentId`  
 **Roles:** Admin, NGO  
-### Description: Get Equipment info by equ id.
+**Description:** Get Equipment info by equ id.
 
 
 ## 5. Get Equipment by NGO ID
 **GET** `/api/equipment/getEquipmentByNGOId/:ngoId`  
 **Roles:** Admin  
-### Description: Get all equipments that some NGO gave, by put NGO id.
+**Description:** Get all equipments that some NGO gave, by put NGO id.
 
 
 ## 6. Get Equipment by NGO Name
 **GET** `/api/equipment/getEquipmentByNGOName/:orgName`  
 **Roles:** Admin  
-### Description:  Get all equipments that some NGO gave, by put NGO name.
+**Description:**  Get all equipments that some NGO gave, by put NGO name.
 
 
 ## 7. Get Equipment by NGO + Status
 **GET** `/api/equipment/getEquipmentByNGOAndStatus?status=...`  
 **Roles:** Admin, NGO  
-### Description: Useful for filtering available, in use equipment or list them depends on ngo name and id.
+**Description:** Useful for filtering available, in use equipment or list them depends on ngo name and id.
 
 
 ## 8. Equipment Statistics
 **GET** `/api/equipment/getStatistics`  
 **Roles:** Admin, Doctor  
-### Description: Provides aggregated counts.
+**Description:** Provides aggregated counts.
 
 
 ## 9. Get Expiring Equipment
 **GET** `/api/equipment/getExpiringEquipment?days=30`  
 **Roles:** Admin, Doctor, NGO  
-### Description: Returns equipment nearing expiration.
+**Description:** Returns equipment nearing expiration.
 
 
 ## 10. Available Equipment Counts
 **GET** `/api/equipment/getAvailableEquipments`  
 **Roles:** Admin, Doctor, NGO  
-### Description: Grouped counts of available equipment.
+**Description:** Grouped counts of available equipment.
 
 ## 11. Update Equipment Status / Quantity
 **PUT** `/api/equipment/updateEquipmentStatusQnt/:equipmentId`  
 **Roles:** Admin  
-### Description:
-Updates the equipment’s availability status and/or quantity.  
+**Description:** Updates the equipment’s availability status and/or quantity.  
 Used when stock changes, items are restocked, depleted, reserved, or moved to a different state.
 
 ---
@@ -129,16 +128,14 @@ Used when stock changes, items are restocked, depleted, reserved, or moved to a 
 ## 12. Update Equipment
 **PUT** `/api/equipment/updateEquipment/:equipmentId`  
 **Roles:** Admin  
-### Description:
-Updates any editable field of an existing equipment record, such as name, type, location, expiration date, or general metadata.
+**Description:** Updates any editable field of an existing equipment record, such as name, type, location, expiration date, or general metadata.
 
 ---
 
 ## 13. Delete Equipment
 **DELETE** `/api/equipment/deleteEquipment/:equipmentId`  
 **Roles:** Admin  
-### Description:
-Deletes the equipment record permanently from the system.  
+**Description:** Deletes the equipment record permanently from the system.  
 Used when equipment is no longer valid, removed, destroyed, or should no longer appear in the inventory.
 
 
