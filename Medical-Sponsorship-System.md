@@ -28,121 +28,132 @@ Transparency is a cornerstone of the Medical Sponsorship System, building trust 
 
 ***
 ### Example Data Flow for a Donation:
-1. A verified **Patient **with **consentGiven **has a **Sponsorship **campaign created for them.
-2. A **Donor **browses sponsorships and decides to contribute.
+1. A verified **Patient** with **consentGiven** has a **Sponsorship** campaign created for them.
+2. A **Donor** browses sponsorships and decides to contribute.
 3. The donor makes a payment, creating a **Transaction**. The transaction amount is converted to the system's base currency.
 4. The **Sponsorship **record is updated, increasing its **currentAmount**.
-5. A medical provider submits an **Invoice **for the patient's treatment.
+5. A medical provider submits an **Invoice** for the patient's treatment.
 6. The funds from the sponsorship are used to pay the invoice. This link is recorded.
-7. A **PatientUpdate **is posted to the sponsorship page, informing donors of recovery progress.
-8. The donor can view their **DonorHistory **and the **FullSponsorshipReport **for the campaign, seeing their transaction and the paid invoice.
+7. A **PatientUpdate** is posted to the sponsorship page, informing donors of recovery progress.
+8. The donor can view their **DonorHistory** and the **FullSponsorshipReport** for the campaign, seeing their transaction and the paid invoice.
 9. After treatment, the patient provides **PatientFeedback**.
 
 ***
-## API Endpoints
-### 1. Sponsorship API
+## 1. Sponsorship
+### Database Table `Sponsorship`.
+|Field | Type | Description|
+|-- | -- | --|
+|sponsorshipId | VARCHAR(50) (Primary Key) | Unique identifier for each sponsorship record.|
+|patientId | VARCHAR(50) | ID of the patient who is receiving sponsorship.|
+|treatmentType | VARCHAR(100) | The type of medical treatment the sponsorship covers.|
+|goalAmount | FLOAT | Total amount of money required for the treatment.|
+|currentAmount | FLOAT | Amount of money collected so far.|
+|status | ENUM('Active','Completed','Pending','Overfunded') | Current state of the sponsorship.|
+|createdAt | DATETIME | Timestamp when the sponsorship record was created.|
+
+### Model Methods
+|Method | Description|
+|-- | --|
+|create(sponsorshipData) | Creates a new sponsorship record with a generated UUID and timestamp, then saves it to the database.|
+|findAll() | Retrieves all sponsorship records from the database.|
+|findById(sponsorshipId) | Fetches a single sponsorship record using its unique sponsorshipId.|
+|findByPatientId(patientId) | Retrieves all sponsorships belonging to a specific patient and returns the patient's name (joined from the user table).|
+|update(sponsorshipId, data) | Updates an existing sponsorship’s currentAmount and status.|
+|updateProgress(sponsorshipId, amount) | Increases currentAmount by a given donation amount and automatically updates the sponsorship status (Active, Completed, Overfunded).|
+|checkGoal(sponsorshipId) | Returns the goalAmount and currentAmount for a specific sponsorship to monitor goal progress.|
+|delete(sponsorshipId) | Deletes a sponsorship record from the database by its sponsorshipId.|
+
+### API Endpoints
+|Endpoint | Method | Roles | Description|
+|-- | -- | -- | --|
+|`/api/sponsorships/` | GET | Admin | Get all sponsorships|
+|`/api/sponsorships/:sponsorshipId` | GET | Admin, Donor, Doctor | Get a sponsorship by ID|
+|`/api/sponsorships/patient/:patientId` | GET | Admin, Patient, Doctor | Get sponsorships linked to a patient|
+|`/api/sponsorships/` | POST | Admin | Create a new sponsorship|
+|`/api/sponsorships/:sponsorshipId` | PUT | Admin | Update a sponsorship|
+|`/api/sponsorships/:sponsorshipId/progress` | PUT | Admin | Update sponsorship progress|
+|`/api/sponsorships/:sponsorshipId/goal` | GET | Admin, Donor | Check if sponsorship goal is reached|
+|`/api/sponsorships/:sponsorshipId` | DELETE | Admin | Delete a sponsorship|
+
+***
+## 2. Transaction
+### Database Table `Transaction`.
+|Field | Type | Description|
+|-- | -- | --|
+|transactionId | VARCHAR(50) (Primary Key) | Unique identifier for the transaction.|
+|donorId | VARCHAR(50) | ID of the donor who made the payment.|
+|sponsorshipId | VARCHAR(50) | ID of the sponsorship this transaction contributes to.|
+|amount | FLOAT | Donated amount in the original currency.|
+|transactionDate | DATETIME | Date and time when the transaction occurred.|
+|paymentMethod | VARCHAR(50) | Payment method used (e.g., Stripe, PayPal, Cash).|
+|receipt | VARCHAR(255) | File path or URL to the payment receipt.|
+|currency | VARCHAR(10) | The currency in which the payment was made (e.g., USD, ILS).|
+|amountILS | DECIMAL(10,2) | Donation amount converted to Israeli Shekel (ILS).|
+
+### Model Methods
+|Method | Description|
+|-- | --|
+|create(transactionData) | Creates a new transaction with a UUID, saves it to the database, updates the sponsorship progress, and increases the donor’s |totalDonated and sponsorshipsCount.|
+|findAll() | Retrieves all transactions from the database.|
+|findById(transactionId) | Retrieves a single transaction record using its transactionId.|
+|findBySponsorshipId(sponsorshipId) | Returns all transactions related to a specific sponsorship.|
+|getDonorHistory(donorId) | Generates a full donation history for the donor, including donor name, patient name, and treatment details.|
+|getFullSponsorshipReport(sponsorshipId) | Provides a full transparency report for a sponsorship, including all donors, amount donated, and treatment details, ordered by date.|
+|delete(transactionId) | Deletes a transaction record from the database using its transactionId.|
+
+### API Endpoints
+|Endpoint | Method | Roles | Description|
+|-- | -- | -- | --|
+|`/api/transactions/` | POST | Admin | Create a new transaction (donation)|
+|`/api/transactions/` | GET | Admin | Get all transactions|
+|`/api/transactions/:transactionId` | GET | Admin, Donor | Get transaction details by ID|
+|`/api/transactions/transaction/:sponsorshipId` | GET | Admin, Donor | Get all transactions for a sponsorship|
+|`/api/transactions/donor/:donorId/history` | GET | Admin, Donor | Get donation history of a donor|
+|`/api/transactions/sponsorship/:sponsorshipId/report` | GET | Admin | Get a full sponsorship financial report|
+|`/api/transactions/:transactionId`| DELETE | Admin | Delete a transaction|
+
+***
+## 3. Medical Records
 
 |Endpoint | Method | Roles | Description|
 |-- | -- | -- | --|
-|/api/sponsorships/ | GET | Admin | Get all sponsorships|
-|/api/sponsorships/:sponsorshipId | GET | Admin, Donor, Doctor | Get a sponsorship by ID|
-|/api/sponsorships/patient/:patientId | GET | Admin, Patient, Doctor | Get sponsorships linked to a patient|
-|/api/sponsorships/ | POST | Admin | Create a new sponsorship|
-|/api/sponsorships/:sponsorshipId | PUT | Admin | Update a sponsorship|
-|/api/sponsorships/:sponsorshipId/progress | PUT | Admin | Update sponsorship progress|
-|/api/sponsorships/:sponsorshipId/goal | GET | Admin, Donor | Check if sponsorship goal is reached|
-|/api/sponsorships/:sponsorshipId | DELETE | Admin | Delete a sponsorship|
+|`/api/medical-records/` | GET | Admin, Doctor | Get all medical records|
+|`/api/medical-records/patient/:patientId` | GET | Admin, Doctor, Patient | Get medical records for a patient|
+|`/api/medical-records/:recordId` | GET | Admin, Doctor, Patient | Get a medical record by ID|
+|`/api/medical-records/` | POST | Admin, Doctor | Create a new medical record|
+|`/api/medical-records/:recordId` | PUT | Admin, Doctor | Update a medical record|
+|`/api/medical-records/:recordId` | DELETE | Admin | Delete a medical record|
 
 ***
-### 2. Transaction API
+## 4. Patient Updates
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Endpoint | Method | Roles | Description
--- | -- | -- | --
-/api/transactions/ | POST | Admin | Create a new transaction (donation)
-/api/transactions/ | GET | Admin | Get all transactions
-/api/transactions/:transactionId | GET | Admin, Donor | Get transaction details by ID
-/api/transactions/transaction/:sponsorshipId | GET | Admin, Donor | Get all transactions for a sponsorship
-/api/transactions/donor/:donorId/history | GET | Admin, Donor | Get donation history of a donor
-/api/transactions/sponsorship/:sponsorshipId/report | GET | Admin | Get a full sponsorship financial report
-/api/transactions/:transactionId | DELETE | Admin | Delete a transaction
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-
-***
-### 3. Medical Records API
-
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
 |Endpoint | Method | Roles | Description|
 |-- | -- | -- | --|
-|/api/medical-records/ | GET | Admin, Doctor | Get all medical records|
-|/api/medical-records/patient/:patientId | GET | Admin, Doctor, Patient | Get medical records for a patient|
-|/api/medical-records/:recordId | GET | Admin, Doctor, Patient | Get a medical record by ID|
-|/api/medical-records/ | POST | Admin, Doctor | Create a new medical record|
-|/api/medical-records/:recordId | PUT | Admin, Doctor | Update a medical record|
-|/api/medical-records/:recordId | DELETE | Admin | Delete a medical record|
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+|`/api/patient-updates/` | GET | Admin, Doctor | Get all patient updates|
+|`/api/patient-updates/:updateId` | GET | Admin, Doctor, Donor | Get a patient update by ID|
+|`/api/patient-updates/patient/:patientId` | GET | Admin, Doctor, Patient | Get updates for a patient|
+|`/api/patient-updates/sponsorship/:sponsorshipId` | GET | Admin, Doctor, Donor | Get updates for a sponsorship|
+|`/api/patient-updates/` | POST | Admin, Doctor | Create a new patient update|
+|`/api/patient-updates/:updateId` | PUT | Admin, Doctor | Update a patient update|
+|`/api/patient-updates/:updateId` | DELETE | Admin | Delete a patient update|
 
 ***
-### 4. Patient Updates API
+## 5. Invoice
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Endpoint | Method | Roles | Description
--- | -- | -- | --
-/api/patient-updates/ | GET | Admin, Doctor | Get all patient updates
-/api/patient-updates/:updateId | GET | Admin, Doctor, Donor | Get a patient update by ID
-/api/patient-updates/patient/:patientId | GET | Admin, Doctor, Patient | Get updates for a patient
-/api/patient-updates/sponsorship/:sponsorshipId | GET | Admin, Doctor, Donor | Get updates for a sponsorship
-/api/patient-updates/ | POST | Admin, Doctor | Create a new patient update
-/api/patient-updates/:updateId | PUT | Admin, Doctor | Update a patient update
-/api/patient-updates/:updateId | DELETE | Admin | Delete a patient update
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+|Endpoint | Method | Roles | Description|
+|-- | -- | -- | --|
+|`/api/invoices/` | POST | Admin | Create an invoice|
+|`/api/invoices/` | GET | Admin | Get all invoices|
+|`/api/invoices/:invoiceId` | GET | Admin, Donor, Patient | Get invoice by ID|
+|`/api/invoices/:invoiceId` | DELETE | Admin | Delete an invoice|
 
 ***
-### 5. Invoice API
+## 6. Patient Feedback
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Endpoint | Method | Roles | Description
--- | -- | -- | --
-/api/invoices/ | POST | Admin | Create an invoice
-/api/invoices/ | GET | Admin | Get all invoices
-/api/invoices/:invoiceId | GET | Admin, Donor, Patient | Get invoice by ID
-/api/invoices/:invoiceId | DELETE | Admin | Delete an invoice
-
-</body></html><!--EndFragment-->
-</body>
-</html>
-
-***
- ### 6. Patient Feedback API
-
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
-Endpoint | Method | Roles | Description
--- | -- | -- | --
-/api/feedbacks/ | GET | Admin | Get all feedback entries
-/api/feedbacks/:feedbackId | GET | Admin, Patient, Doctor, Donor | Get feedback by ID
-/api/feedbacks/ | POST | Patient | Submit feedback
-/api/feedbacks/sponsorship/:sponsorshipId | GET | (No restriction) | Get feedback for a sponsorship
-/api/feedbacks/:feedbackId | DELETE | Admin | Delete feedback
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+|Endpoint | Method | Roles | Description|
+|-- | -- | -- | --|
+|`/api/feedbacks/` | GET | Admin | Get all feedback entries|
+|`/api/feedbacks/:feedbackId` | GET | Admin, Patient, Doctor, Donor | Get feedback by ID|
+|`/api/feedbacks/` | POST | Patient | Submit feedback|
+|`/api/feedbacks/sponsorship/:sponsorshipId` | GET | (No restriction) | Get feedback for a sponsorship|
+|`/api/feedbacks/:feedbackId` | DELETE | Admin | Delete feedback|
