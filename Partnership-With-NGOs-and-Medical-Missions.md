@@ -21,7 +21,7 @@ It allows administrators to register new NGOs, verify existing ones, delete inac
 
 ### Model Methods
 
-- add(NGO data) : add new NGO
+- `add(NGO data)` : add new NGO
 - delete(id) : delete existing one
 - getAll : retrieve all NGOs
 - getById(id) : get NGO by its ID
