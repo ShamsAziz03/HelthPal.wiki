@@ -10,7 +10,7 @@ This module is responsible for recording and tracking individual therapy and cou
 
 ### Table
 
-|**Attribute **| **Description**|
+|**Attribute** | **Description**|
 |-- | -- |
 |sessionId | A unique identifier (UUID) for the specific therapy session record.|
 |patientId | The ID of the patient attending the session.|
@@ -49,7 +49,7 @@ This module manages the creation, membership, and interaction within moderated s
 
 ### Table: Support Group
 
-|**Attribute **| **Description**|
+|**Attribute**| **Description**|
 |-- | -- |
 |groupId | A unique identifier for the support group.|
 |groupName | The display name of the support group.|
@@ -66,7 +66,7 @@ This module manages the creation, membership, and interaction within moderated s
 
 ### Table: Chatting
 
-|**Attribute **| **Description**|
+|**Attribute**| **Description**|
 |-- | -- |
 |chatId | A unique identifier (UUID) for the specific message. |
 |senderId | The userId of the message sender.|
