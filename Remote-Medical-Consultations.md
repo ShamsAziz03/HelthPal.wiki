@@ -214,9 +214,12 @@ Handles messaging between doctors and patients.
 
 ### Model Methods
 
-- `addLogTranslate(chatId, original, translated, sourceLang, targetLang)` – Log translation.  
-- `getChatTranslationHistory(chatId)` – Get translation logs.  
-- `translateMsg(originalLanguage, targetLanguage, msg, chatId)` – Translate message via API.
+- `addLogTranslate(chatId, original, translated, sourceLang, targetLang)` – Log translations into DB.  
+- `getChatTranslationHistory(chatId)` – Get translation logs for Chat between patient and doctor, after checking if chat exsit.  
+
+### Controller Methods
+
+- `translateMsg(originalLanguage, targetLanguage, msg, chatId)` – Translate message via external API from Rapid APIs.
 
 ### Endpoints
 
