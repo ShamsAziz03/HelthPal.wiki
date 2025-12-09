@@ -168,7 +168,7 @@ The API is fully tested using Postman. You can explore the complete API through 
 
 ## Medical & User Management API Collection
 (Medication requests, equipment, health alerts, health education, remote consultations, medical sponsorship system, users, and more)  
-[Access the Medical & User Management API Collection](https://eng-yara-s-team.postman.co/workspace/Team-Workspace~a2164a9f-dfd3-41f4-8542-1584c)
+[Access the Medical & User Management API Collection](https://eng-yara-s-team.postman.co/workspace/Team-Workspace~a2164a9f-dfd3-41f4-8542-1584c188a27d/folder/47929313-0184389d-1049-461b-a73b-00896b96fe03?action=share&creator=49958309&ctx=documentation)
 
 
 # UML Diagram 
