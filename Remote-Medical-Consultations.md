@@ -23,7 +23,7 @@ Handles patient requests for consultations or missions.
 ### Model Methods
 
 - `addBookReqForConsultation(data)` – Add a new booking request.  
-- `getBookReqInfo(filter)` – Retrieve requests with optional filters.  
+- `getBookReqInfo(filter)` – Retrieve requests with optional filters(bookReqId, bookReqStatus, patientId, typeOfReq).  
 - `delete(bookReqId)` – Delete a booking request.  
 - `getDoctorBooks(doctorId)` – Get all bookings for a doctor.  
 - `updateStatus(bookReqId, newStatus)` – Accept/reject a request.
@@ -142,12 +142,12 @@ Handles messaging between doctors and patients.
 
 - `getAllDrs()` – Retrieve all doctors.  
 - `searchDrsByNameId(filters)` – Search by name/ID.  
-- `searchDrsByStatusSepcialityNameDate(filters)` – Advanced search.  
+- `searchDrsByStatusSepcialityNameDate(filters)` – Advanced search- filters(drName, drStatus, drSpeciality, date).  
 - `getDrSchedule(doctorId)` – Get schedule.  
 - `getAvailableDoctors()` – List available doctors.  
-- `add(data)` – Add availability.  
+- `add(data)` – Add availability- data object has: doctorId, startTime, endTime, status. 
 - `delete(drAvailabilityId)` – Delete availability.  
-- `updateStatus(availabilityId, newStatus)` – Update slot status.
+- `updateStatus(availabilityId, newStatus)` – Update slot status('Available', 'Requested', 'Booked').
 
 ### Endpoints
 
@@ -178,12 +178,15 @@ Handles messaging between doctors and patients.
 
 ### Model Methods
 
-- `checkConsultation(consultationId)` – Validate consultation type.  
-- `logSessionInfo(consultationId, url)` – Log session info.  
-- `getSessionInfo(sessionId)` – Get session info.  
+- `getSessionInfo(sessionId)` – Get session info. 
 - `deleteSession(sessionId)` – Delete session.  
-- `createRoom(roomName)` – Create new room.  
-- `getRoom(roomName)` – Check if room exists.
+- `checkConsultation(consultationId)` – Check if consultation with this id is booked then check its type if it is video or audio.  
+- `logSessionInfo(consultationId, url)` – Insert session info into database.  
+
+### Controller Methods
+
+- `getRoom(roomName)` – Check if room exists in Daily.co website, by sending GET request using external API.
+- `createRoom(roomName)` – To create new room in Daily.co website, by check consultation and its type, then check if room  exist, by using getRoom function, if room doesn't exist then Send POST request to create new one and add new session.  
 
 ### Endpoints
 
